@@ -263,22 +263,14 @@
       .church { font-size: clamp(12px, 3.65vw, 17px); }
       .with-events main {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "name" "events" "study";
+        grid-template-areas: "name" "study" "events";
         max-width: 470px;
         padding-top: 26px;
       }
       .with-events h1 { font-size: clamp(32px, 11.5vw, 59px); }
       .with-events h1 em { display: inline-block; margin: 0; font-size: 1em; }
       .with-events .divider { margin: 14px auto 17px; }
-      /* Reserve the space above Bible study while the event list loads. */
-      .with-events main:has(#events[hidden])::before {
-        content: '';
-        grid-area: events;
-        width: min(100%, 390px);
-        aspect-ratio: 4 / 5;
-        margin-bottom: 142px;
-      }
-      .with-events .study { margin-top: 34px; border-top: 1px solid #a47c3280; padding-top: 30px; }
+      #events { margin-top: 34px; border-top: 1px solid #a47c3280; padding-top: 30px; }
       #enlarge { padding: 4px; width: min(100%, 390px); }
       #events h2 { margin-top: 18px; font-size: clamp(23px, 7.5vw, 32px); }
       .actions { gap: 12px; font-size: 16px; }
@@ -305,6 +297,15 @@
           </svg>
         </div>
       </div>
+      <section class="study">
+        <h2>Study the Bible</h2>
+        <p class="intro">Come ask questions, explore the Bible,<br class="desktop-break"> and discover who Christ is.</p>
+        <p class="welcome">Everyone is welcome.<span>No prior knowledge or belief required.</span></p>
+        <p class="schedule">Every Sunday &nbsp;·&nbsp; 3:00 PM</p>
+        <p class="start-date">Beginning Sunday, September 27</p>
+        <address class="address">3 Swim Club Road, Stony Point, NY 10980</address>
+        <a class="qa-link" href="/qa/">Explore questions &amp; answers</a>
+      </section>
       <section id="events" aria-label="Events" aria-roledescription="carousel" hidden>
         <button id="enlarge" type="button" aria-label="Enlarge flyer" aria-haspopup="dialog">
           <img id="poster" alt="" fetchpriority="high">
@@ -331,15 +332,6 @@
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
           </a>
         </div>
-      </section>
-      <section class="study">
-        <h2>Study the Bible</h2>
-        <p class="intro">Come ask questions, explore the Bible,<br class="desktop-break"> and discover who Christ is.</p>
-        <p class="welcome">Everyone is welcome.<span>No prior knowledge or belief required.</span></p>
-        <p class="schedule">Every Sunday &nbsp;·&nbsp; 3:00 PM</p>
-        <p class="start-date">Beginning Sunday, September 27</p>
-        <address class="address">3 Swim Club Road, Stony Point, NY 10980</address>
-        <a class="qa-link" href="/qa/">Explore questions &amp; answers</a>
       </section>
     </main>
     <footer><p class="coming-soon">Website coming soon</p></footer>
