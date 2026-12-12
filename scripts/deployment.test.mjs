@@ -29,6 +29,8 @@ test('preview replaces every production domain without mutating production confi
   assert.equal(config.name, 'cfe-pr-123');
   assert.deepEqual(config.routes, [{ pattern: 'pr-123.christforeveryone.org', custom_domain: true }]);
   assert.deepEqual(base, original);
+  assert.ok(!config.vars.FLYER_CODE_SHA256);
+  assert.equal(config.vars.QA_ENVIRONMENT, 'preview');
   for (const value of [undefined, '', '0', '-1', '01', '1.5', '../cfe']) {
     assert.throws(() => previewConfig(base, value), /positive integer/);
   }
@@ -90,17 +92,23 @@ test('Q&A navigation preserves bookmarks and preview noindex headers', async () 
   assert.equal(unknown.status, 404);
 });
 
-test('site build publishes only homepage and Q&A assets, excluding data and credentials', async () => {
+test('site build publishes only homepage, manager and Q&A assets, excluding data and credentials', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'cfe-assets-'));
   try {
     await mkdir(join(directory, 'qa'));
+    await mkdir(join(directory, 'admin'));
+    for (const file of ['index.html', 'admin.css', 'admin.js']) await writeFile(join(directory, 'admin', file), file);
+    await writeFile(join(directory, 'admin', 'private.txt'), 'PRIVATE_TEST_VALUE');
+    await writeFile(join(directory, 'carousel.js'), '');
+    await writeFile(join(directory, 'favicon.svg'), '');
     await writeFile(join(directory, 'index.html'), '<title>Home</title>');
     for (const file of ['index.html', 'qa.css', 'qa-client.js']) await writeFile(join(directory, 'qa', file), file);
     await writeFile(join(directory, '.dev.vars'), 'PRIVATE_TEST_VALUE=never-publish');
     await writeFile(join(directory, 'suscopts-source.json'), '{"private":"not-an-asset"}');
     await writeFile(join(directory, 'qa', 'unexpected.json'), '{"private":"not-an-asset"}');
     execFileSync(process.execPath, [new URL('./build.mjs', import.meta.url).pathname], { cwd: directory });
-    assert.deepEqual((await readdir(join(directory, 'dist'))).sort(), ['index.html', 'qa']);
+    assert.deepEqual((await readdir(join(directory, 'dist'))).sort(), ['admin', 'carousel.js', 'favicon.svg', 'index.html', 'qa']);
+    assert.deepEqual((await readdir(join(directory, 'dist/admin'))).sort(), ['admin.css', 'admin.js', 'index.html']);
     assert.deepEqual((await readdir(join(directory, 'dist/qa'))).sort(), ['index.html', 'qa-client.js', 'qa.css']);
   } finally {
     await rm(directory, { recursive: true, force: true });

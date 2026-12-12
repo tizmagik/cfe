@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg">
+  <title>Manage flyers — Christ for Everyone</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a href="/" class="home" aria-label="Christ for Everyone homepage">Christ <em>for</em> Everyone</a>
+      <button id="logout" class="link" type="button" hidden>Sign out</button>
+    </header>
+    <main>
+      <h1>Manage flyers</h1>
+      <div class="divider" aria-hidden="true">
+        <svg width="24" height="30" viewBox="0 0 40 50"><path fill="currentColor" d="M20 1 26 8 23 12 23 20 29 20 33 16 39 23 33 30 29 26 23 26 23 38 27 42 20 49 13 42 17 38 17 26 11 26 7 30 1 23 7 16 11 20 17 20 17 12 14 8Z"/></svg>
+      </div>
+      <noscript>Enable JavaScript to manage flyers.</noscript>
+      <p id="message" role="status" tabindex="-1"></p>
+      <form id="login" method="post" action="/api/flyers/session" hidden>
+        <input type="hidden" name="username" value="Flyer manager" autocomplete="username">
+        <label for="code">Access code</label>
+        <input id="code" name="code" type="password" autocomplete="current-password" required>
+        <button class="primary">Sign in</button>
+      </form>
+      <div id="manager" hidden>
+        <section>
+          <h2>Add a flyer</h2>
+          <form id="upload" method="post" enctype="multipart/form-data">
+            <label class="picker">
+              <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+              <img id="preview" alt="Selected flyer preview" hidden>
+              <span id="choose">Choose an image</span>
+              <small>JPEG, PNG or WebP</small>
+            </label>
+            <label for="title">Event title</label>
+            <input id="title" name="title" maxlength="100" required pattern=".*\S.*">
+            <label for="details">Event details <small>(optional)</small></label>
+            <input id="details" name="details" maxlength="180" placeholder="December 19 · Noon–3 PM · Free">
+            <label for="signup">Sign-up link <small>(optional)</small></label>
+            <input id="signup" name="signupUrl" type="url" placeholder="https://" maxlength="500" pattern="https://.+" title="Use a link starting with https://" autocomplete="off">
+            <button class="primary">Publish flyer</button>
+          </form>
+        </section>
+        <section>
+          <h2>On the homepage</h2>
+          <p class="hint">The newest flyer appears first unless you pin another one.</p>
+          <ol id="flyers"></ol>
+          <p id="empty" hidden>No flyers published yet.</p>
+          <a href="/">View homepage</a>
+        </section>
+      </div>
+    </main>
+  </div>
+  <template id="row">
+    <li>
+      <img alt="" loading="lazy">
+      <div>
+        <h3></h3>
+        <p></p>
+        <div class="actions">
+          <button class="pin" type="button"></button>
+          <button class="link" type="button">Remove</button>
+        </div>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

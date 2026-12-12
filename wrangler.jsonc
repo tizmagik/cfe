@@ -30,6 +30,7 @@
   "vars": {
     "DEPLOYMENT_SHA": "local",
     "QA_ENVIRONMENT": "production",
+    "FLYER_CODE_SHA256": "3b0c0bda92fbebeeb2b6fefe593c21e89a99e3da5b674de5315fa81b9d39f0ff",
     "QA_MIN_SCORE": "0.65"
   },
   "account_id": "91511fba40bf3d2e840c3f4e74f49165",
@@ -51,6 +52,11 @@
     "binding": "AI"
   },
   "ratelimits": [
+    {
+      "name": "FLYER_LOGIN_LIMITER",
+      "namespace_id": "104003",
+      "simple": { "limit": 8, "period": 60 }
+    },
     {
       "name": "QA_SEARCH_LIMITER",
       "namespace_id": "104001",
