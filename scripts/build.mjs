@@ -7,7 +7,7 @@ for (const folder of ["qa", "admin"]) {
   await mkdir(`dist/${folder}`, { recursive: true });
 }
 for (const file of [
-  "index.html", "carousel.js", "favicon.svg",
+  "index.html", "carousel.js", "favicon.svg", "theme.css", "theme.js",
   "qa/index.html", "qa/qa.css", "qa/qa-client.js",
   "admin/index.html", "admin/admin.css", "admin/admin.js",
 ]) {

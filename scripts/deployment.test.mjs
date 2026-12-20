@@ -101,13 +101,15 @@ test('site build publishes only homepage, manager and Q&A assets, excluding data
     await writeFile(join(directory, 'admin', 'private.txt'), 'PRIVATE_TEST_VALUE');
     await writeFile(join(directory, 'carousel.js'), '');
     await writeFile(join(directory, 'favicon.svg'), '');
+    await writeFile(join(directory, 'theme.css'), '');
+    await writeFile(join(directory, 'theme.js'), '');
     await writeFile(join(directory, 'index.html'), '<title>Home</title>');
     for (const file of ['index.html', 'qa.css', 'qa-client.js']) await writeFile(join(directory, 'qa', file), file);
     await writeFile(join(directory, '.dev.vars'), 'PRIVATE_TEST_VALUE=never-publish');
     await writeFile(join(directory, 'suscopts-source.json'), '{"private":"not-an-asset"}');
     await writeFile(join(directory, 'qa', 'unexpected.json'), '{"private":"not-an-asset"}');
     execFileSync(process.execPath, [new URL('./build.mjs', import.meta.url).pathname], { cwd: directory });
-    assert.deepEqual((await readdir(join(directory, 'dist'))).sort(), ['admin', 'carousel.js', 'favicon.svg', 'index.html', 'qa']);
+    assert.deepEqual((await readdir(join(directory, 'dist'))).sort(), ['admin', 'carousel.js', 'favicon.svg', 'index.html', 'qa', 'theme.css', 'theme.js']);
     assert.deepEqual((await readdir(join(directory, 'dist/admin'))).sort(), ['admin.css', 'admin.js', 'index.html']);
     assert.deepEqual((await readdir(join(directory, 'dist/qa'))).sort(), ['index.html', 'qa-client.js', 'qa.css']);
   } finally {

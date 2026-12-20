@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f0df">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f0df">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1719">
+  <script src="/theme.js"></script>
   <meta name="description" content="Study the Bible with Christ for Everyone. Join us every Sunday at 3:00 PM in Stony Point, NY. Everyone is welcome. Explore questions about the Orthodox Christian faith.">
   <link rel="icon" href="/favicon.svg">
   <title>Christ for Everyone — Bible Study &amp; Orthodox Q&amp;A</title>
@@ -11,14 +13,6 @@
   <script>document.documentElement.classList.add('with-events')</script>
   <script src="/carousel.js" defer></script>
   <style>
-    :root {
-      color-scheme: light;
-      --ivory: #f7f0df;
-      --burgundy: #690c19;
-      --gold: #a47c32;
-      --navy: #102b43;
-      --muted: #615a4d;
-    }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -36,9 +30,9 @@
       align-items: center;
       padding: clamp(26px, 4svh, 50px) clamp(20px, 5vw, 72px) 24px;
       border: 1px solid var(--gold);
-      outline: 1px solid #a47c3260;
+      outline: 1px solid var(--border-soft);
       outline-offset: -6px;
-      background: radial-gradient(ellipse at 50% 35%, #fffdf6 0%, #f7f0df 65%, #efe2c4 100%);
+      background: radial-gradient(ellipse at 50% 35%, var(--paper) 0%, var(--ivory) 65%, var(--edge) 100%);
       text-align: center;
     }
     .church {
@@ -70,7 +64,7 @@
       line-height: 1.1;
       font-weight: 700;
       letter-spacing: -.045em;
-      text-transform: uppercase;
+      text-transform: none;
     }
     h1 em {
       display: inline-block;
@@ -126,8 +120,8 @@
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold);
       outline-offset: 4px;
-      background: #8d6827;
-      color: #fffdf6;
+      background: var(--schedule-bg);
+      color: var(--schedule-ink);
       font-size: clamp(22px, 3vw, 36px);
       line-height: 1.4;
     }
@@ -152,7 +146,7 @@
       font-size: 17px;
       text-underline-offset: 4px;
     }
-    .qa-link:hover { background: #a47c3210; }
+    .qa-link:hover { background: var(--hover); }
     footer { width: 100%; }
     .address {
       margin: 6px auto 0;
@@ -178,7 +172,7 @@
     :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
     header { width: 100%; max-width: 1120px; display: flex; align-items: center; gap: 32px; }
-    header::before, header::after { content: ''; flex: 1; height: 1px; background: #a47c3260; }
+    header::before, header::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
     .with-events main {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -208,10 +202,10 @@
       margin: auto;
       width: min(100%, clamp(300px, 67svh - 180px, 478px));
       aspect-ratio: 4 / 5;
-      background: #fffdf6;
+      background: var(--paper);
       padding: 6px;
-      border: 1px solid #a47c3280;
-      box-shadow: 0 10px 24px #4e2c101a, 0 2px 5px #4e2c1014;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       cursor: zoom-in;
     }
     #enlarge:hover { border-color: var(--gold); }
@@ -228,9 +222,9 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       min-height: 46px; padding: 10px 20px; color: var(--burgundy); border: 1px solid var(--gold);
     }
-    #view-flyer:hover, #flyer-controls button:hover { background: #a47c3214; }
-    #signup { background: var(--burgundy); color: #fffdf6; border-color: var(--burgundy); text-decoration: none; }
-    #signup:hover { background: #500812; }
+    #view-flyer:hover, #flyer-controls button:hover { background: var(--hover); }
+    #signup { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); text-decoration: none; }
+    #signup:hover { background: var(--primary-hover); }
     body:has(dialog[open]) { overflow: hidden; }
     dialog { max-width: 96vw; max-height: 96dvh; padding: 0; border: 0; background: transparent; }
     dialog::backdrop { background: #150e0cf0; }
@@ -270,7 +264,7 @@
       .with-events h1 { font-size: clamp(32px, 11.5vw, 59px); }
       .with-events h1 em { display: inline-block; margin: 0; font-size: 1em; }
       .with-events .divider { margin: 14px auto 17px; }
-      #events { margin-top: 34px; border-top: 1px solid #a47c3280; padding-top: 30px; }
+      #events { margin-top: 34px; border-top: 1px solid var(--border); padding-top: 30px; }
       #enlarge { padding: 4px; width: min(100%, 390px); }
       #events h2 { margin-top: 18px; font-size: clamp(23px, 7.5vw, 32px); }
       .actions { gap: 12px; font-size: 16px; }
@@ -282,7 +276,7 @@
       .with-events .schedule { font-size: 19px; }
     }
     /* Compact hierarchy, prominent navigation and larger touch targets. */
-    .skip-link { position: absolute; top: -80px; left: 24px; padding: 12px; background: var(--burgundy); color: white; z-index: 10; }
+    .skip-link { position: absolute; top: -80px; left: 24px; padding: 12px; background: var(--primary); color: var(--primary-ink); z-index: 10; }
     .skip-link:focus { top: 12px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     h1 { font-size: clamp(42px, 6.2vw, 88px); text-wrap: balance; }
@@ -290,19 +284,20 @@
     main { padding: clamp(24px, 3svh, 44px) 0; }
     .divider { margin-block: 22px 26px; }
     .welcome { margin-top: 18px; }
-    .schedule { margin-top: 23px; padding: 14px 20px; max-width: 630px; background: #77551a; }
+    .schedule { margin-top: 23px; padding: 14px 20px; max-width: 630px; background: var(--schedule-bg); border-inline: 0; outline: 0; }
     .address { margin-top: 22px; font-size: 16px; }
     .study-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 20px; }
     .qa-link, .directions-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 20px; border: 1px solid var(--burgundy); text-decoration: none; font-size: 16px; margin: 0; touch-action: manipulation; }
-    .qa-link { background: var(--burgundy); color: var(--ivory); }
-    .qa-link:hover { background: #500812; }
+    .qa-link { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    .qa-link:hover { background: var(--primary-hover); }
     .directions-link { color: var(--burgundy); }
-    .directions-link:hover { background: #690c1910; }
-    .church-footer { color: var(--muted); font-size: 13px; margin: 12px auto 0; line-height: 1.5; }
+    .directions-link:hover { background: var(--hover); }
+    
     dialog { overscroll-behavior: contain; }
     .with-events .qa-link { margin-top: 0; }
     @media (max-width: 600px) { h1 { font-size: clamp(38px, 10vw, 60px); } .study-actions { flex-direction: column; } .study-actions a { width: min(100%, 320px); } .address { margin-top: 16px; } }
   </style>
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -355,7 +350,7 @@
         </div>
       </section>
     </main>
-    <footer><p class="church-footer">A ministry of Virgin Mary &amp; St. Pachomius Coptic Orthodox Church</p></footer>
+    <footer><label class="theme-control" hidden><span>Appearance</span><select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></footer>
     <dialog id="viewer" aria-label="Full flyer">
       <div class="viewer-tools">
         <a target="_blank" rel="noopener">Open original</a>
