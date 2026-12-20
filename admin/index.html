@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f0df">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f0df">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1719">
+  <script src="/theme.js"></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/favicon.svg">
   <title>Manage flyers — Christ for Everyone</title>
   <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/theme.css">
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -57,6 +60,7 @@
         </section>
       </div>
     </main>
+    <footer class="theme-footer"><label class="theme-control" hidden><span>Appearance</span><select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></footer>
   </div>
   <template id="row">
     <li>

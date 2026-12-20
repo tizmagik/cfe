@@ -1,0 +1,93 @@
+/* Site-wide palette; CSS remains system-aware even when JavaScript is unavailable. */
+:root {
+  color-scheme: light;
+  --ivory: #f7f0df;
+  --paper: #fffdf6;
+  --edge: #efe2c4;
+  --burgundy: #690c19;
+  --gold: #a47c32;
+  --navy: #102b43;
+  --muted: #615a4d;
+  --body: #3c4650;
+  --primary: #690c19;
+  --primary-hover: #500812;
+  --primary-ink: #fffdf6;
+  --line: #a47c3250;
+  --border-soft: #a47c3260;
+  --border: #a47c3280;
+  --hover: #a47c3210;
+  --selected: #a47c321a;
+  --placeholder: #726b5d;
+  --error-border: #690c1940;
+  --schedule: #77551a;
+  --schedule-ink: #77551a;
+  --schedule-bg: #a47c3210;
+  --shadow: 0 10px 24px #4e2c101a, 0 2px 5px #4e2c1014;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ivory: #1a1719;
+  --paper: #262023;
+  --edge: #211b20;
+  --burgundy: #edb0b6;
+  --gold: #d9b979;
+  --navy: #f0e7d9;
+  --muted: #c5b8ab;
+  --body: #ddd4ca;
+  --primary: #8e3146;
+  --primary-hover: #a23c51;
+  --primary-ink: #fff8ef;
+  --line: #d9b97938;
+  --border-soft: #d9b97950;
+  --border: #d9b97980;
+  --hover: #d9b97915;
+  --selected: #d9b97924;
+  --placeholder: #b8aa9d;
+  --error-border: #edb0b66b;
+  --schedule: #d9b979;
+  --schedule-ink: #e9ce98;
+  --schedule-bg: #d9b97913;
+  --shadow: 0 10px 24px #0006, 0 2px 5px #0004;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ivory: #1a1719;
+    --paper: #262023;
+    --edge: #211b20;
+    --burgundy: #edb0b6;
+    --gold: #d9b979;
+    --navy: #f0e7d9;
+    --muted: #c5b8ab;
+    --body: #ddd4ca;
+    --primary: #8e3146;
+    --primary-hover: #a23c51;
+    --primary-ink: #fff8ef;
+    --line: #d9b97938;
+    --border-soft: #d9b97950;
+    --border: #d9b97980;
+    --hover: #d9b97915;
+    --selected: #d9b97924;
+    --placeholder: #b8aa9d;
+    --error-border: #edb0b66b;
+    --schedule: #d9b979;
+    --schedule-ink: #e9ce98;
+    --schedule-bg: #d9b97913;
+    --shadow: 0 10px 24px #0006, 0 2px 5px #0004;
+  }
+}
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font: 12px/1.5 Georgia, 'Times New Roman', serif;
+}
+.theme-control[hidden] { display: none !important; }
+.theme-control select { appearance: auto; font: inherit; color: var(--muted); background: transparent; border: 0; padding: 4px; min-height: 44px; cursor: pointer; }
+.theme-control select option { color: var(--navy); background: var(--paper); }
+.theme-control select:hover { color: var(--burgundy); }
+.theme-control select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.theme-footer { text-align: center; margin-top: 16px; }

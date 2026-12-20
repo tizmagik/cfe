@@ -12,3 +12,9 @@ Review method: [Vercel Web Design Guidelines](https://github.com/vercel-labs/age
 - Retain the original site identity; avoid gratuitous animations, unrelated imagery and changing sacred or source content.
 
 The external fixture-dependent test is skipped when the source corpus is not available locally. This is not a full Lighthouse or WCAG conformance certification.
+
+## Second pass: frontend design (2026-12-20)
+
+Reviewed with [Anthropic's Frontend Design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design). The website is a church invitation and a readable reference library, not a generic landing page. The palette takes its cue from ivory paper, burgundy vestments, gilded ornament, warm charcoal and soft illuminated text. Retain the golden Coptic cross and serif identity, switch oversized headings to friendlier title case, simplify the noninteractive schedule panel and remove the repeated church footer. Keep the Q&A search hint useful rather than repeating its placeholder.
+
+All three pages share theme tokens. Default is the system appearance; users can select Light, Dark, or System in the quiet footer control, persisted locally. Native controls and browser chrome follow the chosen scheme. Flyer artwork is not inverted. No new external fonts, dependencies or requests beyond the tiny local assets.
