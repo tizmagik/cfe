@@ -26,7 +26,7 @@
       <form id="login" method="post" action="/api/flyers/session" hidden>
         <input type="hidden" name="username" value="Flyer manager" autocomplete="username">
         <label for="code">Access code</label>
-        <input id="code" name="code" type="password" autocomplete="current-password" required>
+        <input id="code" name="code" spellcheck="false" type="password" autocomplete="current-password" required>
         <button class="primary">Sign in</button>
       </form>
       <div id="manager" hidden>
@@ -40,9 +40,9 @@
               <small>JPEG, PNG or WebP</small>
             </label>
             <label for="title">Event title</label>
-            <input id="title" name="title" maxlength="100" required pattern=".*\S.*">
+            <input id="title" name="title" autocomplete="off" maxlength="100" required pattern=".*\S.*">
             <label for="details">Event details <small>(optional)</small></label>
-            <input id="details" name="details" maxlength="180" placeholder="December 19 · Noon–3 PM · Free">
+            <input id="details" name="details" autocomplete="off" maxlength="180" placeholder="December 19 · Noon–3 PM · Free">
             <label for="signup">Sign-up link <small>(optional)</small></label>
             <input id="signup" name="signupUrl" type="url" placeholder="https://" maxlength="500" pattern="https://.+" title="Use a link starting with https://" autocomplete="off">
             <button class="primary">Publish flyer</button>
@@ -60,7 +60,7 @@
   </div>
   <template id="row">
     <li>
-      <img alt="" loading="lazy">
+      <img alt="" width="96" height="120" loading="lazy">
       <div>
         <h3></h3>
         <p></p>

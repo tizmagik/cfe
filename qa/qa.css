@@ -189,3 +189,32 @@ h2 { margin: 0; font-weight: 400; letter-spacing: -.025em; }
   .results-heading h2 { font-size: 27px; }
   .result-limit-label select { max-width: 95px; }
 }
+
+/* Keep the search and initial answers above the fold; preserve the editorial identity. */
+.introduction { padding-top: 36px; }
+h1 { font-size: clamp(36px, 4.4vw, 64px); text-wrap: balance; }
+.divider { margin-block: 16px; }
+.search-form { margin: 25px auto 28px; }
+.search-form > label, .search-help, .scope-description, .result-summary { font-size: 15px; }
+.library-layout { padding-top: 22px; }
+.topic-select { min-height: 44px; font-size: 15px; }
+.branch-toggle, .branch-spacer { width: 36px; }
+.branch-toggle:hover { background: #a47c321c; }
+.topic-count, .quiet-count, .topic-tree-heading p { font-size: 13px; }
+.result-limit-label select, .letter-label select { background-color: var(--paper); min-height: 44px; color: var(--navy); font-size: 14px; }
+.answer-row h3 { text-wrap: pretty; }
+.answer-text { font-size: 17px; line-height: 1.75; max-width: 78ch; }
+.answer-actions button, .page-button, .clear-search, .text-button { min-height: 44px; font-size: 14px; touch-action: manipulation; }
+.citation, .answer-topics, .breadcrumbs { font-size: 13px; }
+h1, h2, h3 { scroll-margin-top: 20px; }
+@media (max-width:760px) {
+  .site-header { gap: 10px; }
+  .introduction { padding-top: 24px; }
+  .intro { font-size: 17px; }
+  .search-form { margin: 20px auto 20px; }
+  .library-layout { padding-top: 0; }
+  .answer-text { font-size: 16px; }
+  .branch-toggle, .branch-spacer { width: 44px; }
+  #topic-filter { font-size: 16px; }
+  .result-limit-label select { font-size: 12px; }
+}
