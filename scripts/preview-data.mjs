@@ -26,8 +26,8 @@ export async function managePreview({pr,account,token,cleanup=false,fetchApi=fet
   const headers={Authorization:`Bearer ${token}`,'Content-Type':'application/json'};
   const info=await fetchApi(url,{headers,signal:AbortSignal.timeout(30000)});
   const meta=await info.json();
-  if(!info.ok||!meta.success||meta.result.name!=='preview-shared'||meta.result.uuid!==SHARED_DB.database_id)throw new Error('Shared preview D1 identity not verified');
-  const response=await fetchApi(url+'/query',{method:'POST',headers,body:JSON.stringify(statements),signal:AbortSignal.timeout(30000)});
+  if(!info.ok||!meta.success||meta.result.name!=='preview-shared'||meta.result.uuid!==SHARED_DB.database_id)throw new Error('Shared preview D1 identity not verified (HTTP '+info.status+'); verify deployment token has D1 Edit');
+  const response=await fetchApi(url+'/query',{method:'POST',headers,body:JSON.stringify({batch:statements.map(s=>s.params?{...s,params:s.params.map(String)}:s)}),signal:AbortSignal.timeout(30000)});
   const result=await response.json();
   if(!response.ok||!result.success||!result.result.every(r=>r.success))throw new Error('Shared preview data operation failed');
 }

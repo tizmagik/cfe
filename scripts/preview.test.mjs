@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { publishedQA, scopedDB, previewNamespace, namespace } from '../preview.js';
-import { previewStatements } from './preview-data.mjs';
+import { previewStatements, managePreview } from './preview-data.mjs';
 test('proxy sends only public GET requests without credentials, refuses writes and redirects', async()=>{
   const response=await publishedQA(new Request('https://pr-7.christforeveryone.org/api/qa/topics?x=1',{headers:{Cookie:'private',Authorization:'Bearer private'}}),async (url,init)=>{
     assert.equal(url.href,'https://www.christforeveryone.org/api/qa/topics?x=1');
@@ -28,4 +28,18 @@ test('namespaces cannot affect other PRs or live data, seed is repeatable and cl
   assert.throws(()=>previewStatements('../prod',true));
   assert.equal(previewNamespace(new Request('https://pr-8.christforeveryone.org'),{QA_ENVIRONMENT:'preview',PR_NAMESPACE:'cfe_pr_7_'}),null);
   db.close();
+});
+
+test('shared D1 API uses the verified mock DB and documented batch envelope',async()=>{
+  let calls=0;
+  await managePreview({pr:'7',account:'a'.repeat(32),token:'fake',cleanup:true,fetchApi:async(url,init)=>{
+    calls++;
+    assert.ok(url.includes('afbe452b-f733-43e4-838b-2da3c9f6d879'));
+    if(calls===1)return Response.json({success:true,result:{name:'preview-shared',uuid:'afbe452b-f733-43e4-838b-2da3c9f6d879'}});
+    const {batch}=JSON.parse(init.body);
+    assert.equal(batch.length,3);
+    assert.ok(batch.every(s=>s.sql.includes('cfe_pr_7_')));
+    return Response.json({success:true,result:batch.map(()=>({success:true}))});
+  }});
+  assert.equal(calls,2);
 });

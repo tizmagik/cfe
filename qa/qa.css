@@ -197,7 +197,6 @@ h1 { font-size: clamp(36px, 4.4vw, 64px); text-wrap: balance; }
 .search-form { margin: 25px auto 28px; }
 .search-form > label, .search-help, .scope-description, .result-summary { font-size: 15px; }
 .library-layout { padding-top: 22px; }
-.topic-tree { content-visibility: auto; contain-intrinsic-size: auto 500px; }
 .topic-select { min-height: 44px; font-size: 15px; }
 .branch-toggle, .branch-spacer { width: 36px; }
 .branch-toggle:hover { background: #a47c321c; }
