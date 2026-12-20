@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f0df">
   <meta name="description" content="Explore questions and answers about the Coptic Orthodox faith. Search questions, answers and topics, or browse the original topic branches.">
+  <link rel="icon" href="/favicon.svg">
   <title>Questions &amp; Answers — Christ for Everyone</title>
   <link rel="stylesheet" href="/qa/qa.css">
   <script src="/qa/qa-client.js" defer></script>
@@ -23,7 +24,7 @@
         <div class="divider" aria-hidden="true">
           <svg class="cross" viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M20 1 26 8 23 12 23 20 29 20 33 16 39 23 33 30 29 26 23 26 23 38 27 42 20 49 13 42 17 38 17 26 11 26 7 30 1 23 7 16 11 20 17 20 17 12 14 8Z"/></svg>
         </div>
-        <p class="intro">Ask a question. Follow a topic.<br>Discover more about the Coptic Orthodox faith.</p>
+        <p class="intro">Search the Coptic Orthodox faith library or browse by topic.</p>
       </section>
 
       <form id="search-form" class="search-form" role="search">
@@ -35,7 +36,7 @@
           </div>
           <button id="search-submit" class="primary-button" type="submit">Search</button>
         </div>
-        <p id="search-help" class="search-help">Full phrase matches appear first, followed by matches for the main words in your search.</p>
+        <p id="search-help" class="search-help">Search a question or phrase, such as infant baptism.</p>
       </form>
 
       <div class="library-layout">
@@ -48,12 +49,12 @@
             <label class="topic-filter-label" for="topic-filter">Find a topic</label>
             <div class="topic-filter-wrap">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <input id="topic-filter" type="search" placeholder="Filter topic names…" autocomplete="off" maxlength="150" aria-describedby="topic-help">
+              <input id="topic-filter" name="topicFilter" type="search" placeholder="Filter topic names…" autocomplete="off" maxlength="150" aria-describedby="topic-help">
             </div>
             <button id="all-topics" class="all-topics selected" type="button" aria-pressed="true"><span>All topics</span><span id="all-question-count" class="topic-count"></span></button>
             <div class="topic-tree-heading">
               <p id="topic-tree-label">Original topic branches</p>
-              <label class="letter-label" for="topic-letter"><span class="sr-only">Jump to letter</span><select id="topic-letter" aria-label="Jump to letter"><option value="all">A–Z</option></select></label>
+              <label class="letter-label" for="topic-letter"><span class="sr-only">Jump to letter</span><select id="topic-letter" name="topicLetter" aria-label="Jump to letter"><option value="all">A–Z</option></select></label>
             </div>
             <nav id="topic-tree" class="topic-tree" aria-label="Question topics" aria-busy="true"><p class="quiet-message">Loading topics…</p></nav>
             <p id="topic-filter-status" class="sr-only" aria-live="polite"></p>
@@ -65,7 +66,7 @@
           <nav id="breadcrumbs" class="breadcrumbs" aria-label="Current topic"></nav>
           <div class="results-heading">
             <div><h2 id="answers-heading">Questions &amp; answers</h2><p id="scope-description" class="scope-description">Browse the collection or search above.</p></div>
-            <label class="result-limit-label" for="result-limit"><span class="sr-only">Questions per page</span><select id="result-limit" aria-label="Questions per page"><option value="10">10 per page</option><option value="20">20 per page</option><option value="30">30 per page</option></select></label>
+            <label class="result-limit-label" for="result-limit"><span class="sr-only">Questions per page</span><select id="result-limit" name="limit" aria-label="Questions per page"><option value="10">10 per page</option><option value="20">20 per page</option><option value="30">30 per page</option></select></label>
           </div>
           <div class="result-summary-row"><p id="result-summary" class="result-summary" role="status" aria-live="polite">Loading questions…</p><button id="clear-search" class="text-button" type="button" hidden>Clear search</button></div>
           <p id="result-error" class="result-error" role="alert" hidden></p>

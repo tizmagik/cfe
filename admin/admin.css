@@ -89,3 +89,6 @@ li p { margin-top: 6px; }
   .actions button { padding-inline: 6px; }
   #logout { font-size: 14px; }
 }
+
+button, input[type=submit], .actions a { touch-action: manipulation; }
+#flyers .actions button { min-height: 44px; }
