@@ -49,8 +49,8 @@ export function validateEntries(input) {
 }
 
 export function selectResources(config, target) {
-  if (!['production', 'preview'].includes(target)) throw new Error('Choose --target production or --target preview explicitly.');
-  const selected = target === 'preview' ? config.env.preview : config;
+  if (target !== 'production') throw new Error('Choose --target production explicitly; PR previews use the published API.');
+  const selected = config;
   return {
     accountId: config.account_id,
     databaseId: selected.d1_databases.find(b => b.binding === 'QA_DB').database_id,
@@ -101,7 +101,7 @@ export async function importEntries(entries, resources, api) {
 async function main() {
   const args = process.argv.slice(2);
   const target = args[args.indexOf('--target') + 1];
-  if (args.length !== 3 || args[1] !== '--target') throw new Error('Usage: npm run qa:import -- path/to/qa.json --target preview|production');
+  if (args.length !== 3 || args[1] !== '--target') throw new Error('Usage: npm run qa:import -- path/to/qa.json --target production');
   const entries = validateEntries(JSON.parse(readFileSync(args[0], 'utf8')));
   const resources = selectResources(JSON.parse(readFileSync('wrangler.jsonc', 'utf8')), target);
   // Capture credentials in memory only. Never print them or pass them as CLI arguments.

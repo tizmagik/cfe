@@ -29,7 +29,11 @@ test('preview replaces every production domain without mutating production confi
   assert.equal(config.name, 'cfe-pr-123');
   assert.deepEqual(config.routes, [{ pattern: 'pr-123.christforeveryone.org', custom_domain: true }]);
   assert.deepEqual(base, original);
-  assert.ok(!config.vars.FLYER_CODE_SHA256);
+  assert.notEqual(config.vars.FLYER_CODE_SHA256, base.vars.FLYER_CODE_SHA256);
+  assert.equal(config.vars.PR_NAMESPACE, 'cfe_pr_123_');
+  assert.equal(config.d1_databases[0].database_name, 'preview-shared');
+  assert.equal(config.vectorize, undefined);
+  assert.equal(config.ai, undefined);
   assert.equal(config.vars.QA_ENVIRONMENT, 'preview');
   for (const value of [undefined, '', '0', '-1', '01', '1.5', '../cfe']) {
     assert.throws(() => previewConfig(base, value), /positive integer/);

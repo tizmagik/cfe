@@ -37,7 +37,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          CFE_PREVIEW: '1'
       - run: node scripts/preview-config.mjs
+      - name: Seed isolated mock flyers
+        run: node scripts/preview-data.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Deploy preview
         run: npx wrangler deploy --config wrangler.preview.json --var "DEPLOYMENT_SHA:${DEPLOYMENT_SHA}"
         env:
@@ -77,5 +83,9 @@ jobs:
           cache: npm
       - name: Delete preview Worker and domain
         run: node scripts/delete-preview.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Remove only this PR's mock data
+        run: node scripts/preview-data.mjs --cleanup
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

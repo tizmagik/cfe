@@ -195,8 +195,8 @@ export function loadSource({ sourceDir, source, documents, taxonomy }) {
   return { prepared, files: { source_sha256: prepared.source_sha256, documents_sha256: sha256(docsBytes), taxonomy_sha256: sha256(taxBytes) } };
 }
 export function selectDatabase(config, target) {
-  assert(['preview', 'production'].includes(target), 'Choose --target preview or production explicitly.');
-  const selected = target === 'preview' ? config.env?.preview : config;
+  assert(target === 'production', 'Choose --target production explicitly; PR previews use the published API.');
+  const selected = config;
   const binding = selected?.d1_databases?.find(database => database.binding === 'QA_DB');
   assert(config.account_id && binding?.database_id, 'No QA_DB database is configured for this target.');
   return { account_id: config.account_id, database_id: binding.database_id, database_name: binding.database_name };
@@ -230,7 +230,7 @@ function argumentsFor(args) {
     else if (values[arg]) {
       assert(args[cursor + 1] && !args[cursor + 1].startsWith('--') && options[values[arg]] === undefined, `Supply ${arg} once with a value.`);
       options[values[arg]] = args[++cursor];
-    } else throw new Error('Usage: node scripts/suscopts-import.mjs --source-dir DIRECTORY --target preview|production [--dry-run | --local FILE] [--apply-migration] [--receipt FILE]. Or supply --source FILE --documents FILE --taxonomy FILE.');
+    } else throw new Error('Usage: node scripts/suscopts-import.mjs --source-dir DIRECTORY --target production [--dry-run | --local FILE] [--apply-migration] [--receipt FILE]. Or supply --source FILE --documents FILE --taxonomy FILE.');
   }
   assert(options.sourceDir || options.source, 'Supply --source-dir or --source.');
   assert(!(options.sourceDir && options.source), 'Choose --source-dir or --source.');

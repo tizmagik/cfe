@@ -12,8 +12,7 @@ no wildcard DNS record is required.
 
 The apex redirects to `www`, preserving the current site's canonical URL.
 Preview hostnames serve the site directly and send `X-Robots-Tag: noindex, nofollow`.
-The existing HTML is unchanged. The build copies only `index.html` into `dist/`;
-add future public assets explicitly in `scripts/build.mjs`.
+PR builds add a preview banner and distinct favicon. Q&A previews proxy public GET requests to production, without credentials or production bindings. Mock flyers and sessions live in `preview-shared`, in exact `cfe_pr_N_` tables. Close/merge removes those tables as well as the Worker and domain.
 
 ## GitHub credentials
 
@@ -21,7 +20,7 @@ Configure these in `tizmagik/cfe`:
 
 - Repository variable `CLOUDFLARE_ACCOUNT_ID`: `91511fba40bf3d2e840c3f4e74f49165`.
 - Repository secret `CLOUDFLARE_API_TOKEN`: persistent Cloudflare token with
-  Account → Workers Scripts → Edit for that account, plus Zone → Workers Routes → Edit,
+  Account → Workers Scripts → Edit and D1 → Edit for that account, plus Zone → Workers Routes → Edit,
   DNS → Edit, and Zone → Read for **christforeveryone.org only**.
 
 Local Wrangler OAuth authentication is for local deployments; never copy its
@@ -52,10 +51,13 @@ npm run build
 npx wrangler deploy --dry-run
 npm run deploy
 
+CFE_PREVIEW=1 npm run build
 PR_NUMBER=123 node scripts/preview-config.mjs
+PR_NUMBER=123 node scripts/preview-data.mjs
 npx wrangler deploy --config wrangler.preview.json
 # Requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN:
 PR_NUMBER=123 node scripts/delete-preview.mjs
+PR_NUMBER=123 node scripts/preview-data.mjs --cleanup
 ```
 
 ## Production migration
