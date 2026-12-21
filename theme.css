@@ -91,3 +91,35 @@
 .theme-control select:hover { color: var(--burgundy); }
 .theme-control select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .theme-footer { text-align: center; margin-top: 16px; }
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 4vw, 32px);
+  max-width: 630px;
+  margin-inline: auto;
+  color: var(--burgundy);
+  font-size: clamp(14px, 3.8vw, 16px);
+}
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.social-links a:hover, .social-links a:focus-visible { text-decoration: underline; }
+.social-links + .theme-control { margin-top: 0; }
+@media (min-width: 540px) {
+  .social-links::before, .social-links::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-soft);
+  }
+}
