@@ -47,10 +47,10 @@ Use Node 24+ for the optional SQLite test/local-import path. The importer itself
 ```sh
 node scripts/suscopts-import.mjs \
   --source-dir /path/to/suscopts-qa-2026-10-03 \
-  --target preview --dry-run
+  --target production --dry-run
 ```
 
-The source directory must contain `suscopts-qa.json`, `embeddings-openai/search-documents.json`, and `embeddings-openai/taxonomy.json`. Alternatively pass explicit `--source`, `--documents`, and `--taxonomy` files. The target is mandatory even for local/dry-run operations, and resolves `QA_DB` from `wrangler.jsonc` (`--config` can override that file). Production and preview are separate databases.
+The source directory must contain `suscopts-qa.json`, `embeddings-openai/search-documents.json`, and `embeddings-openai/taxonomy.json`. Alternatively pass explicit `--source`, `--documents`, and `--taxonomy` files. The target is mandatory even for local/dry-run operations, and resolves `QA_DB` from `wrangler.jsonc` (`--config` can override that file). PR previews use the public production API and do not import a corpus. Local or dry-run operations do not modify production.
 
 Before any write the importer validates complete coverage, every content hash, the supplemental source-file SHA256, every original record field, all source category fields, source memberships, hierarchy reciprocity/cycles, every path, ancestor expansion, and all counts. It verifies D1's row-size limit and refuses oversized records instead of shortening them.
 
@@ -59,18 +59,10 @@ To validate a real SQLite import locally:
 ```sh
 node scripts/suscopts-import.mjs \
   --source-dir /path/to/suscopts-qa-2026-10-03 \
-  --target preview --local /tmp/suscopts-qa.sqlite --apply-migration
+  --target production --local /tmp/suscopts-qa.sqlite --apply-migration
 ```
 
-For the authorized remote import, provide `CLOUDFLARE_API_TOKEN` through the environment. The importer never reads token files, shells out to retrieve credentials, or prints a token. Choose the target deliberately:
-
-```sh
-node scripts/suscopts-import.mjs \
-  --source-dir /path/to/suscopts-qa-2026-10-03 \
-  --target preview --apply-migration --receipt /tmp/suscopts-preview-import.json
-```
-
-`--apply-migration` first applies the idempotent prefixed migration and then records `0002_suscopts_qa.sql` in `d1_migrations`. If migration was already applied through Wrangler, omit that flag. Only after full input validation does either path perform any writes. The importer upserts full source topics parent-first and full records, then reconciles relation rows for those imported IDs, checks both FTS indexes against their external content, records source metadata/hash, and verifies exact final counts and hash. No record is deleted, and existing `qa_entries` rows are untouched. Relation reconciliation deletes only relations of imported IDs inside the new source collection. No omission-driven deletion is performed on unrelated records.
+For authorized remote production imports, provide `CLOUDFLARE_API_TOKEN` through the environment and explicitly select `--target production`; review dry-run output first.
 
 Each statement uses at most 96 bound values and stays below the [D1 statement limits](https://developers.cloudflare.com/d1/platform/limits/). Requests use [the D1 REST batch API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/query/) with at most 40 statements and approximately 512KB of serialized statements. Each successful batch commits; an interrupted import can be rerun. The entire multi-batch import is not one database transaction: complete and verify it before exposing a newly imported collection. A receipt is written only after successful verification and includes counts, source file hashes, target/database name, and import time.
 

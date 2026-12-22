@@ -1,3 +1,4 @@
+import { previewNamespace } from './preview.js';
 // The only credential in the deployment is the SHA-256 verifier of a random
 // 256-bit access code. Neither codes nor session cookies are stored in D1.
 const SESSION = '__Host-flyer-session';
@@ -103,7 +104,7 @@ function encode(data) {
   return btoa(text);
 }
 
-async function publish(request, db) {
+async function publish(request, db, preview) {
   const form = await request.formData().catch(() => null);
   if (!form) return error('Choose a flyer to upload.');
   const file = form.get('image');
@@ -119,9 +120,10 @@ async function publish(request, db) {
   const mime = imageType(data);
   if (!mime || mime !== file.type) return error('Choose a JPEG, PNG or WebP image.');
   // Base64 fits under D1's 2 MB row limit and avoids transporting large JSON arrays of bytes.
-  await db.prepare(`INSERT INTO event_flyers (id, title, details, signupUrl, mime, image)
-    VALUES (?, ?, ?, ?, ?, ?)`).bind(crypto.randomUUID(), title, details,
+  const result = await db.prepare(`INSERT INTO event_flyers (id, title, details, signupUrl, mime, image)
+    SELECT ?, ?, ?, ?, ?, ? WHERE ${preview ? '(SELECT count(*) FROM event_flyers) < 8' : '1'}`).bind(crypto.randomUUID(), title, details,
     signup ? new URL(signup).href : '', mime, encode(data)).run();
+  if (!result.meta.changes) return error('Preview is limited to eight mock flyers. Remove one first.', 409);
   return ok();
 }
 
@@ -148,10 +150,11 @@ export async function flyers(request, env) {
     if (method === 'GET' && !path) return await list(env.QA_DB);
     if (method === 'GET' && id) return await image(env.QA_DB, id);
 
-    // Never accept the production login on a preview hostname or binding.
+    // Preview sessions use a public demo verifier and scoped mock tables only.
     const local = ['localhost', '127.0.0.1'].includes(url.hostname);
-    if (env.QA_ENVIRONMENT !== 'production' || !env.FLYER_CODE_SHA256 ||
-        (!local && url.origin !== 'https://www.christforeveryone.org')) return error('Unavailable.', 403);
+    const preview = !!previewNamespace(request, env);
+    if (!env.FLYER_CODE_SHA256 || (!preview && (env.QA_ENVIRONMENT !== 'production' ||
+        (!local && url.origin !== 'https://www.christforeveryone.org')))) return error('Unavailable.', 403);
     if (method !== 'GET') {
       if (request.headers.get('Origin') !== url.origin || request.headers.get('X-Flyer-Admin') !== '1') {
         return error('Open the manager on this site and try again.', 403);
@@ -167,7 +170,11 @@ export async function flyers(request, env) {
       return setSession('', 0);
     }
     if (!hash) return error('Please sign in again.', 401);
-    if (!path && method === 'POST') return await publish(request, env.QA_DB);
+    if (preview && method !== 'GET') {
+      const limit = await env.FLYER_LOGIN_LIMITER.limit({key:env.PR_NAMESPACE + (request.headers.get('CF-Connecting-IP') || 'local')});
+      if (!limit.success) return error('Preview rate limit. Try again in a minute.',429);
+    }
+    if (!path && method === 'POST') return await publish(request, env.QA_DB, preview);
     if (path === '/pin' && method === 'PUT') return await pin(request, env.QA_DB);
     if (id && method === 'DELETE') {
       await env.QA_DB.prepare('DELETE FROM event_flyers WHERE id = ?').bind(id).run();

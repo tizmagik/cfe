@@ -63,16 +63,13 @@ test('upstream failures do not leak internal messages', async () => {
 
 test('preview resource selection cannot inherit production databases or indexes', () => {
   const production = selectResources(config, 'production');
-  const preview = selectResources(config, 'preview');
-  assert.notEqual(preview.databaseId, production.databaseId);
-  assert.notEqual(preview.indexName, production.indexName);
+  assert.throws(() => selectResources(config, 'preview'), /published API/);
   const generated = previewConfig(config, '3');
-  assert.equal(generated.d1_databases[0].database_id, preview.databaseId);
-  assert.equal(generated.vectorize[0].index_name, preview.indexName);
+  assert.notEqual(generated.d1_databases[0].database_id, production.databaseId);
+  assert.equal(generated.vectorize, undefined);
+  assert.equal(generated.ai, undefined);
   assert.equal(generated.vars.QA_ENVIRONMENT, 'preview');
-  assert.notEqual(generated.ratelimits[0].namespace_id, config.ratelimits[0].namespace_id);
   assert.throws(() => selectResources(config, undefined), /explicitly/);
-  assert.throws(() => previewConfig({ ...config, env: undefined }, '3'), /refusing to inherit/);
 });
 
 test('import validation rejects ambiguous publication, duplicate IDs and oversized embedding text', () => {
@@ -93,7 +90,7 @@ test('import upserts before publishing and unpublishes before removing vectors',
     if (path.endsWith('/query')) return [{ success: true }];
     return { mutationId: 'accepted' };
   };
-  await importEntries(records, selectResources(config, 'preview'), api);
+  await importEntries(records, selectResources(config, 'production'), api);
   assert.deepEqual(calls.map(([p]) => p.split('/').at(-1)), ['bge-small-en-v1.5', 'upsert', 'query', 'query', 'delete_by_ids']);
   assert.equal(JSON.parse(calls[1][1]).metadata.revision, records[0].revision);
   assert.equal(calls[3][1].params[4], 0);
@@ -101,7 +98,7 @@ test('import upserts before publishing and unpublishes before removing vectors',
 
 test('failed vector mutation never publishes the new D1 record', async () => {
   const calls = [];
-  await assert.rejects(importEntries(validateEntries(example), selectResources(config, 'preview'), async path => {
+  await assert.rejects(importEntries(validateEntries(example), selectResources(config, 'production'), async path => {
     calls.push(path);
     if (path.includes('/ai/run/')) return { data: [vector, vector] };
     throw new Error('mutation failed');
@@ -113,7 +110,7 @@ test('offline vectors are imported unchanged without calling Workers AI', async 
   const input = { embeddingProfile: EMBEDDING_PROFILE, entries: example.map(e => ({ ...e, vector })) };
   const entries = validateEntries(input);
   const upserts = [];
-  await importEntries(entries, selectResources(config, 'preview'), async (path, body) => {
+  await importEntries(entries, selectResources(config, 'production'), async (path, body) => {
     assert.ok(!path.includes('/ai/run/'), 'Precomputed import must not incur embedding inference');
     if (path.endsWith('/upsert')) upserts.push(...body.trim().split('\n').map(JSON.parse));
     return path.endsWith('/query') ? [{ success: true }] : { mutationId: 'offline' };

@@ -15,7 +15,7 @@ Run `npm test` for deployment and preview isolation checks.
 Pushes or merges to `main` deploy the `cfe` Cloudflare Worker.
 Opening, updating, or reopening an in-repository PR deploys `cfe-pr-N` at
 `https://pr-N.christforeveryone.org`. Closing or merging the PR removes its
-Worker and custom domain. Previews are public and send a `noindex` header.
+Worker, custom domain and its mock tables. Previews remain public and send a `noindex` header, use an orange favicon, and proxy only published Q&A GET APIs. Mock flyer editing uses the shared D1 database with `cfe_pr_N_` table prefixes; no production DB or Vectorize bindings are present. Do not enter real information in previews.
 
 See [Cloudflare setup](docs/cloudflare.md) for credentials and local commands.
 
@@ -44,8 +44,7 @@ Remove past events manually. With one flyer, the navigation controls disappear.
 With none, the homepage shows the Bible study on its own.
 
 The Worker creates separate `event_flyers` and `flyer_sessions` tables on
-first successful sign-in using the existing D1 binding. Previews have separate
-data and no production sign-in. Images are limited to 1,400,000 bytes before
+first successful sign-in using the existing D1 binding. Previews use fictional sample flyers and a pre-filled demo sign-in; production credentials and records are not used. Images are limited to 1,400,000 bytes before
 base64 encoding to stay within the [D1 row limit](https://developers.cloudflare.com/d1/platform/limits/).
 Uploads are stored outside Git and survive code deployments.
 

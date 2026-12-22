@@ -4,13 +4,11 @@ Cloudflare resources are provisioned in account `91511fba40bf3d2e840c3f4e74f4916
 
 | Purpose | Production | Preview |
 | --- | --- | --- |
-| Vectorize index (384 dimensions, cosine) | `cfe-qa` | `cfe-qa-preview` |
-| D1 database | `cfe-qa` | `cfe-qa-preview` |
-| Worker bindings | `QA_INDEX`, `QA_DB`, `AI`, `QA_SEARCH_LIMITER` | Same names, separate resources |
+| Vectorize index (384 dimensions, cosine) | `cfe-qa` | Read-only production API (no binding) |
+| D1 database | `cfe-qa` | Read-only production API (no binding) |
+| Worker bindings | `QA_INDEX`, `QA_DB`, `AI`, `QA_SEARCH_LIMITER` | Mock-only `QA_DB`, `FLYER_LOGIN_LIMITER` |
 
-All PR Workers use the shared preview collection, never production. Preview data
-persists when PR Workers are removed. Use public, non-sensitive test content here.
-Production starts empty; the preview collection contains the two examples from
+PR Workers proxy published Q&A GET endpoints only; no production D1, AI or Vectorize binding is available. Mock flyers live in the shared preview database. The retired preview dataset is preserved under `backups/`. Production curated Q&A starts empty. Example data is available from
 `data/qa.example.json`, based on the existing website.
 
 This change supplies the backend and import tooling. The existing landing page
@@ -51,7 +49,7 @@ Do not use the GitHub deployment token for data imports or share tokens in chat.
 The importer captures the Wrangler credential in memory without printing it.
 
 ```sh
-npm run qa:import -- data/qa.example.json --target preview
+
 npm run qa:import -- /path/to/reviewed-qa.json --target production
 ```
 
@@ -97,7 +95,7 @@ the complete 384-element vector from the offline export before importing.
 ```
 
 ```sh
-npm run qa:import -- /path/to/qa-with-vectors.json --target preview
+
 npm run qa:import -- /path/to/qa-with-vectors.json --target production
 ```
 
@@ -194,15 +192,15 @@ schema changes, apply migrations before deploying dependent code:
 
 ```sh
 npx wrangler d1 migrations apply QA_DB --remote --env=""
-npx wrangler d1 migrations apply QA_DB --remote --env preview
+
 ```
 
 Schema migrations are deliberately run by an authorized operator, not by PR CI;
 the deployment token does not receive database write access for data imports.
 
-For local schema work, use `npx wrangler d1 migrations apply QA_DB --local --env preview`.
+
 Local D1 does not contain the remote imported records, and Vectorize has no local
-simulator. Use deployed PR previews for end-to-end search tests. `npm test` verifies
+simulator. PR previews test frontend integration against published production APIs; backend search changes require local automated tests. `npm test` verifies
 validation, publication/revision safety, import ordering and resource isolation.
 The build's asset allow-list publishes only `index.html`; imported JSON files,
 migrations and tools are not public assets.

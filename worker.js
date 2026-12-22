@@ -1,6 +1,7 @@
 import { searchQA } from './qa.js';
 import { lexicalQA, topicsQA } from './qa-lexical.js';
 import { flyers } from './flyers.js';
+import { QA_PATHS, publishedQA, previewNamespace, scopedDB } from './preview.js';
 
 export default {
   async fetch(request, env) {
@@ -16,12 +17,17 @@ export default {
       url.hostname = "www.christforeveryone.org";
       return Response.redirect(url.toString(), 301);
     }
+    const isPreview = env.QA_ENVIRONMENT === 'preview';
+    const prefix = previewNamespace(request, env);
+    if (isPreview && !prefix) return new Response('Invalid preview', {status:403});
     let response;
     if (url.pathname === '/qa') {
       url.pathname = '/qa/';
       response = Response.redirect(url.toString(), 308);
     } else if (url.pathname === '/api/flyers' || url.pathname.startsWith('/api/flyers/')) {
-      response = await flyers(request, env);
+      response = await flyers(request, isPreview ? {...env, QA_DB:scopedDB(env.QA_DB,prefix)} : env);
+    } else if (isPreview && QA_PATHS.has(url.pathname)) {
+      response = await publishedQA(request);
     } else if (url.pathname === '/api/qa/lexical') {
       response = await lexicalQA(request, env);
     } else if (url.pathname === '/api/qa/topics') {
